@@ -53,10 +53,11 @@ class Gojo(Client):
         Config.BOT_NAME = meh.first_name
         Config.BOT_USERNAME = meh.username
         startmsg = None
-        try:
-            startmsg = await self.send_message(MESSAGE_DUMP, "<i>Starting Bot...</i>")
-        except Exception as e:
-            LOGGER.warning(f"Could not send startup message to MESSAGE_DUMP ({MESSAGE_DUMP}): {e}")
+        if MESSAGE_DUMP:
+            try:
+                startmsg = await self.send_message(MESSAGE_DUMP, "<i>Starting Bot...</i>")
+            except Exception as e:
+                LOGGER.warning(f"Could not send startup message to MESSAGE_DUMP ({MESSAGE_DUMP}): {e}")
 
         # Show in Log that bot has started
         LOGGER.info(
@@ -99,17 +100,17 @@ class Gojo(Client):
         LOGGER.info("Uploading logs before stopping...!\n")
         # Send Logs to MESSAGE_DUMP and LOG_CHANNEL
         scheduler.remove_all_jobs()
-        target = MESSAGE_DUMP or OWNER_ID
-        try:
-            await self.send_document(
-                target,
-                document=LOGFILE,
-                caption=(
-                    "Bot Stopped!\n\n" f"Uptime: {runtime}\n" f"<code>{LOG_DATETIME}</code>"
-                ),
-            )
-        except Exception as e:
-            LOGGER.warning(f"Could not send stop message to {target}: {e}")
+        if MESSAGE_DUMP:
+            try:
+                await self.send_document(
+                    MESSAGE_DUMP,
+                    document=LOGFILE,
+                    caption=(
+                        "Bot Stopped!\n\n" f"Uptime: {runtime}\n" f"<code>{LOG_DATETIME}</code>"
+                    ),
+                )
+            except Exception as e:
+                LOGGER.warning(f"Could not send stop message to {MESSAGE_DUMP}: {e}")
         await super().stop()
         MongoDB.close()
         LOGGER.info(

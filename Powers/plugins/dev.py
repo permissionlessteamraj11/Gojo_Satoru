@@ -259,10 +259,11 @@ Here are the info about the module **{name}**
 @Gojo.on_message(command("logs", dev_cmd=True))
 async def send_log(c: Gojo, m: Message):
     replymsg = await m.reply_text("Sending logs...!")
-    await c.send_message(
-        MESSAGE_DUMP,
-        f"#LOGS\n\n**User:** {(await mention_markdown(m.from_user.first_name, m.from_user.id))}",
-    )
+    if MESSAGE_DUMP:
+        await c.send_message(
+            MESSAGE_DUMP,
+            f"#LOGS\n\n**User:** {(await mention_markdown(m.from_user.first_name, m.from_user.id))}",
+        )
     # Send logs
     with open(LOGFILE) as f:
         raw = ((f.read()))[1]
@@ -331,10 +332,11 @@ async def evaluate_code(c: Gojo, m: Message):
     if "while True:" in cmd:
         await sm.delete()
         await m.reply_text("BSDK SPAM NI")
-        await c.send_message(
-            MESSAGE_DUMP,
-            f"@{m.from_user.username} TREID TO USE `while True` \n userid = {m.from_user.id}"
-        )
+        if MESSAGE_DUMP:
+            await c.send_message(
+                MESSAGE_DUMP,
+                f"@{m.from_user.username} TREID TO USE `while True` \n userid = {m.from_user.id}"
+            )
         return
     if m.reply_to_message and m.reply_to_message.document and (m.reply_to_message.document.mime_type.split("/")[
                                                                    1] == "x-python" or m.reply_to_message.document.file_name.endswith(
@@ -376,10 +378,11 @@ async def evaluate_code(c: Gojo, m: Message):
                 or (BOT_TOKEN in ev)
         ) and m.from_user.id != OWNER_ID:
             evaluation = "Bhaag ja bsdk"
-            await c.send_message(
-                MESSAGE_DUMP,
-                f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}",
-            )
+            if MESSAGE_DUMP:
+                await c.send_message(
+                    MESSAGE_DUMP,
+                    f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}",
+                )
             final_output = f"**EVAL**: ```python\n{cmd}```\n\n<b>OUTPUT</b>:\n```powershell\n{evaluation}```</code> \n"
             await sm.edit(final_output)
             return
@@ -387,9 +390,10 @@ async def evaluate_code(c: Gojo, m: Message):
     for j in HARMFUL:
         if (j in evaluation.split() or j in cmd) and m.from_user.id != OWNER_ID:
             evaluation = "Bhaag ja bsdk"
-            await c.send_message(
-                MESSAGE_DUMP,
-                f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}")
+            if MESSAGE_DUMP:
+                await c.send_message(
+                    MESSAGE_DUMP,
+                    f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}")
             final_output = f"**EVAL**: ```python\n{cmd}```\n\n<b>OUTPUT</b>:\n```powershell\n{evaluation}```</code> \n"
             await sm.edit(final_output)
             return
@@ -397,10 +401,11 @@ async def evaluate_code(c: Gojo, m: Message):
         for j in i.split("="):
             if j and j[0] in HARMFUL and m.from_user.id != OWNER_ID:
                 evaluation = "Bhaag ja bsdk"
-                await c.send_message(
-                    MESSAGE_DUMP,
-                    f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}"
-                )
+                if MESSAGE_DUMP:
+                    await c.send_message(
+                        MESSAGE_DUMP,
+                        f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}"
+                    )
                 final_output = f"**EVAL**: ```python\n{cmd}```\n\n<b>OUTPUT</b>:\n```powershell\n{evaluation}```</code> \n"
                 await sm.edit(final_output)
                 return
@@ -458,17 +463,19 @@ async def execution(c: Gojo, m: Message):
         xx = x.split("=")
         if xx and xx[0] in HARMFUL and m.from_user.id != OWNER_ID:
             out = "You can't access them"
-            await c.send_message(
-                MESSAGE_DUMP,
-                f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}",
-            )
+            if MESSAGE_DUMP:
+                await c.send_message(
+                    MESSAGE_DUMP,
+                    f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}",
+                )
     for x in HARMFUL:
         if x in out and m.from_user.id != OWNER_ID:
             out = "You can't access them"
-            await c.send_message(
-                MESSAGE_DUMP,
-                f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}",
-            )
+            if MESSAGE_DUMP:
+                await c.send_message(
+                    MESSAGE_DUMP,
+                    f"@{m.from_user.username} TREID TO FETCH ENV OF BOT \n userid = {m.from_user.id}",
+                )
     OUTPUT = ""
     OUTPUT += f"<b>QUERY:</b>\n<u>Command:</u>\n<code>{cmd}</code> \n"
     OUTPUT += f"<u>PID</u>: <code>{process.pid}</code>\n\n"
@@ -494,14 +501,14 @@ async def stop_and_send_logger(c: Gojo, is_update=False):
     runtime = strftime("%Hh %Mm %Ss", gmtime(time() - UPTIME))
     LOGGER.info("Uploading logs before stopping...!\n")
     # Send Logs to MESSAGE_DUMP and LOG_CHANNEL
-    await c.send_document(
-        MESSAGE_DUMP,
-        document=LOGFILE,
-        caption=(
-            f"{'Updating and Restarting' if is_update else 'Restarting'} The Bot !\n\n" f"Uptime: {runtime}\n" f"<code>{LOG_DATETIME}</code>"
-        ),
-    )
     if MESSAGE_DUMP:
+        await c.send_document(
+            MESSAGE_DUMP,
+            document=LOGFILE,
+            caption=(
+                f"{'Updating and Restarting' if is_update else 'Restarting'} The Bot !\n\n" f"Uptime: {runtime}\n" f"<code>{LOG_DATETIME}</code>"
+            ),
+        )
         # LOG_CHANNEL is not necessary
         await c.send_document(
             MESSAGE_DUMP,
@@ -547,10 +554,11 @@ async def restart_the_bot(c: Gojo, m: Message):
 @Gojo.on_message(command("chatlist", dev_cmd=True))
 async def chats(c: Gojo, m: Message):
     exmsg = await m.reply_text(text="Exporting Charlist...")
-    await c.send_message(
-        MESSAGE_DUMP,
-        f"#CHATLIST\n\n**User:** {(await mention_markdown(m.from_user.first_name, m.from_user.id))}",
-    )
+    if MESSAGE_DUMP:
+        await c.send_message(
+            MESSAGE_DUMP,
+            f"#CHATLIST\n\n**User:** {(await mention_markdown(m.from_user.first_name, m.from_user.id))}",
+        )
     all_chats = (Chats.list_chats_full()) or {}
     chatfile = """List of chats in my database.
 

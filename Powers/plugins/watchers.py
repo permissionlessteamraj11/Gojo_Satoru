@@ -193,12 +193,13 @@ async def gban_watcher(c: Gojo, m: Message):
             pass  # For now just ignore the user in future will let the admins know once or after few times think abt it later
 
         except RPCError as ef:
-            await c.send_message(
-                MESSAGE_DUMP,
-                text=f"""<b>Gban Watcher Error!</b>
-        <b>Chat:</b> <code>{m.chat.id}</code>
-        <b>Error:</b> <code>{ef}</code>""",
-            )
+            if MESSAGE_DUMP:
+                await c.send_message(
+                    MESSAGE_DUMP,
+                    text=f"""<b>Gban Watcher Error!</b>
+            <b>Chat:</b> <code>{m.chat.id}</code>
+            <b>Error:</b> <code>{ef}</code>""",
+                )
 
 
 @Gojo.on_message(filters.chat(BLACKLIST_CHATS))

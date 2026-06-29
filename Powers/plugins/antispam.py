@@ -63,7 +63,8 @@ async def gban(c: Gojo, m: Message):
     )
     date = datetime.utcnow().strftime("%H:%M - %d-%m-%Y")
     log_msg = f"#GBAN \n <b>Originated from:</b> {m.chat.id} \n <b>Admin:</b> {await mention_html(m.from_user.first_name, m.from_user.id)} \n <b>Gbanned User:</b> {await mention_html(user_first_name, user_id)} \n <b>Gbanned User ID:</b> {user_id} \\ n<b>Event Stamp:</b> {date}"
-    await c.send_message(MESSAGE_DUMP, log_msg)
+    if MESSAGE_DUMP:
+        await c.send_message(MESSAGE_DUMP, log_msg)
     try:
         # Send message to user telling that he's gbanned
         await c.send_message(
@@ -119,7 +120,8 @@ async def ungban(c: Gojo, m: Message):
         <b>UnGbanned User:</b> {(await mention_html(user_first_name, user_id))}
         <b>UnGbanned User ID:</b> {user_id}
         <b>Event Stamp:</b> {time}"""
-        await c.send_message(MESSAGE_DUMP, log_msg)
+        if MESSAGE_DUMP:
+            await c.send_message(MESSAGE_DUMP, log_msg)
         try:
             # Send message to user telling that he's ungbanned
             await c.send_message(
