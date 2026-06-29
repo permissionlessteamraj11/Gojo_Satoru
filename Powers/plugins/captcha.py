@@ -138,7 +138,8 @@ async def captcha_codes_check(c: Gojo, q: CallbackQuery):
                     reply_markup=keyboard,
                     parse_mode=PM.HTML,
                 )
-                await c.send_message(MESSAGE_DUMP, f"#REMOVE from BAN_GFIS\n{anim}")
+                if MESSAGE_DUMP:
+                    await c.send_message(MESSAGE_DUMP, f"#REMOVE from BAN_GFIS\n{anim}")
             c_data.remove_cap_data(chat, user)
             c_data.del_message_id(q.message.chat.id, user)
         else:

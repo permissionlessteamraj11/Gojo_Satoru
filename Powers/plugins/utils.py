@@ -404,16 +404,19 @@ async def reporting_query(c: Gojo, m: Message):
     txt += f"\nReported by: {m.from_user.id} ({m.from_user.mention})"
     kb = InlineKeyboardMarkup([[InlineKeyboardButton("Update channel", url=f"https://t.me/{SUPPORT_GROUP}")], [
         InlineKeyboardButton("Report on github", url="https://github.com/Gojo-Bots/Gojo_Satoru/issues/new/choose")]])
-    try:
-        z = await c.send_message(MESSAGE_DUMP, txt, parse_mode=enums.ParseMode.HTML)
-    except Exception:
-        txt = repl.text.html
-        z = await c.send_message(MESSAGE_DUMP, txt, parse_mode=enums.ParseMode.HTML)
-        await z.reply_text(f"#BUG\nReported by: {m.from_user.id} ({m.from_user.mention})")
+    z = None
+    if MESSAGE_DUMP:
+        try:
+            z = await c.send_message(MESSAGE_DUMP, txt, parse_mode=enums.ParseMode.HTML)
+        except Exception:
+            txt = repl.text.html
+            z = await c.send_message(MESSAGE_DUMP, txt, parse_mode=enums.ParseMode.HTML)
+            await z.reply_text(f"#BUG\nReported by: {m.from_user.id} ({m.from_user.mention})")
     await repl.delete()
     await m.reply_photo(photo="./extras/Fire.jpg", caption="Successfully reported your bug", reply_markup=kb)
-    ppost = z.link
-    await c.send_message(OWNER_ID, f"New bug report\n{ppost}", disable_web_page_preview=True)
+    if z:
+        ppost = z.link
+        await c.send_message(OWNER_ID, f"New bug report\n{ppost}", disable_web_page_preview=True)
     return
 
 

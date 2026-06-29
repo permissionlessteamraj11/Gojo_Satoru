@@ -110,7 +110,8 @@ async def tmute_usr(c: Gojo, m: Message):
             )
         except Exception:
             await m.reply_text(txt, reply_markup=keyboard, reply_to_message_id=r_id)
-            await c.send_message(MESSAGE_DUMP, f"#REMOVE from MUTE_GIFS\n{mutt}")
+            if MESSAGE_DUMP:
+                await c.send_message(MESSAGE_DUMP, f"#REMOVE from MUTE_GIFS\n{mutt}")
     except ChatAdminRequired:
         await m.reply_text(text="I'm not admin or I don't have rights.")
     except RightForbidden:
@@ -217,7 +218,8 @@ async def dtmute_usr(c: Gojo, m: Message):
             )
         except Exception:
             await m.reply_text(txt, reply_markup=keyboard)
-            await c.send_message(MESSAGE_DUMP, f"#REMOVE from MUTE_GIFS\n{mutt}")
+            if MESSAGE_DUMP:
+                await c.send_message(MESSAGE_DUMP, f"#REMOVE from MUTE_GIFS\n{mutt}")
     except ChatAdminRequired:
         await m.reply_text(text="I'm not admin or I don't have rights.")
     except RightForbidden:
@@ -389,7 +391,8 @@ async def mute_usr(c: Gojo, m: Message):
             )
         except Exception:
             await m.reply_text(txt, reply_markup=keyboard, reply_to_message_id=r_id)
-            await c.send_message(MESSAGE_DUMP, f"#REMOVE from MUTE_GIFS\n{mutt}")
+            if MESSAGE_DUMP:
+                await c.send_message(MESSAGE_DUMP, f"#REMOVE from MUTE_GIFS\n{mutt}")
     except ChatAdminRequired:
         await m.reply_text(text="I'm not admin or I don't have rights.")
     except RightForbidden:
@@ -534,7 +537,8 @@ async def dmute_usr(c: Gojo, m: Message):
             )
         except Exception:
             await m.reply_text(txt, reply_markup=keyboard)
-            await c.send_message(MESSAGE_DUMP, f"#REMOVE from MUTE_GIFS\n{mutt}")
+            if MESSAGE_DUMP:
+                await c.send_message(MESSAGE_DUMP, f"#REMOVE from MUTE_GIFS\n{mutt}")
     except ChatAdminRequired:
         await m.reply_text(text="I'm not admin or I don't have rights.")
     except RightForbidden:
