@@ -15,8 +15,14 @@ class Config:
     BOT_TOKEN = config("BOT_TOKEN", default=None)
     API_ID = int(config("API_ID", default="123"))
     API_HASH = config("API_HASH", default=None)
-    OWNER_ID = int(config("OWNER_ID", default=1344569458))
-    MESSAGE_DUMP = int(config("MESSAGE_DUMP", default="0"))  # if not given owner id will be msg dump :)
+    try:
+        OWNER_ID = int(config("OWNER_ID", default=1344569458))
+    except (ValueError, TypeError):
+        OWNER_ID = 1344569458
+    try:
+        MESSAGE_DUMP = int(config("MESSAGE_DUMP", default=0))
+    except (ValueError, TypeError):
+        MESSAGE_DUMP = 0
     DEV_USERS = [
         int(i)
         for i in config(

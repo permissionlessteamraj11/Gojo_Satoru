@@ -52,7 +52,11 @@ class Gojo(Client):
         Config.BOT_ID = meh.id
         Config.BOT_NAME = meh.first_name
         Config.BOT_USERNAME = meh.username
-        startmsg = await self.send_message(MESSAGE_DUMP, "<i>Starting Bot...</i>")
+        startmsg = None
+        try:
+            startmsg = await self.send_message(MESSAGE_DUMP, "<i>Starting Bot...</i>")
+        except Exception as e:
+            LOGGER.warning(f"Could not send startup message to MESSAGE_DUMP ({MESSAGE_DUMP}): {e}")
 
         # Show in Log that bot has started
         LOGGER.info(
@@ -74,14 +78,18 @@ class Gojo(Client):
             scheduler.start()
         # Send a message to MESSAGE_DUMP telling that the
         # bot has started and has loaded all plugins!
-        await startmsg.edit_text(
-            (
-                f"<b><i>@{meh.username} started on Pyrogram v{__version__} (Layer - {layer})</i></b>\n"
-                f"\n<b>Python:</b> <u>{python_version()}</u>\n"
-                "\n<b>Loaded Plugins:</b>\n"
-                f"<i>{cmd_list}</i>\n"
-            ),
-        )
+        if startmsg:
+            try:
+                await startmsg.edit_text(
+                    (
+                        f"<b><i>@{meh.username} started on Pyrogram v{__version__} (Layer - {layer})</i></b>\n"
+                        f"\n<b>Python:</b> <u>{python_version()}</u>\n"
+                        "\n<b>Loaded Plugins:</b>\n"
+                        f"<i>{cmd_list}</i>\n"
+                    ),
+                )
+            except Exception as e:
+                LOGGER.warning(f"Could not edit startup message in MESSAGE_DUMP: {e}")
 
         LOGGER.info("Bot Started Successfully!\n")
 
@@ -92,13 +100,16 @@ class Gojo(Client):
         # Send Logs to MESSAGE_DUMP and LOG_CHANNEL
         scheduler.remove_all_jobs()
         target = MESSAGE_DUMP or OWNER_ID
-        await self.send_document(
-            target,
-            document=LOGFILE,
-            caption=(
-                "Bot Stopped!\n\n" f"Uptime: {runtime}\n" f"<code>{LOG_DATETIME}</code>"
-            ),
-        )
+        try:
+            await self.send_document(
+                target,
+                document=LOGFILE,
+                caption=(
+                    "Bot Stopped!\n\n" f"Uptime: {runtime}\n" f"<code>{LOG_DATETIME}</code>"
+                ),
+            )
+        except Exception as e:
+            LOGGER.warning(f"Could not send stop message to {target}: {e}")
         await super().stop()
         MongoDB.close()
         LOGGER.info(
